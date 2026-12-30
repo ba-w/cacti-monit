@@ -1,0 +1,15 @@
+services:
+  monit:
+    image: localhost/monit:${MONIT_VERSION}
+    build:
+      context: .
+      args:
+        MONIT_VERSION: ${MONIT_VERSION}
+    container_name: monit
+    hostname: monit
+    volumes: 
+      - /etc/localtime:/etc/localtime:ro
+      - ./config:/etc/monit:ro
+    restart: unless-stopped
+    ports:
+      - 2812:2812
